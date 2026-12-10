@@ -111,6 +111,15 @@ test('Cloovapay is shown as a past role (2024 – 2026), matching the CV', async
   }
 })
 
+test('skills include testing and CI/CD tools on home and resume', async ({ page }) => {
+  for (const path of ['/', '/resume']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    for (const t of ['Playwright', 'GitHub Actions', 'Husky', 'EAS Build', 'Jest']) {
+      await expect(page.getByText(t, { exact: false }).first(), `${t} on ${path}`).toBeVisible()
+    }
+  }
+})
+
 test('resume page lists experience, projects and education', async ({ page }) => {
   await page.goto('/resume')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Olumide Akinwumi')

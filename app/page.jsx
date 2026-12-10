@@ -152,11 +152,17 @@ function Skills() {
     <section className='border-t border-gray-200'>
       <div className='container py-16 md:py-20'>
         <h2 className='h-section'>Skills</h2>
-        <dl className='mt-8 space-y-4'>
+        <dl className='mt-8 space-y-5'>
           {skills.map((g) => (
             <div key={g.group} className='grid gap-1 md:grid-cols-[220px_1fr] md:gap-8'>
               <dt className='font-semibold'>{g.group}</dt>
-              <dd className='text-gray-700'>{g.items.join(', ')}</dd>
+              <dd>
+                <ul className='flex flex-wrap gap-1.5'>
+                  {g.items.map((s) => (
+                    <li key={s} className='tag text-sm'>{s}</li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>
