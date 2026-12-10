@@ -3,23 +3,40 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
   body {
-    @apply font-primary bg-primary text-white leading-loose;
+    @apply bg-white font-sans text-gray-900 antialiased;
   }
-  .h1 {
-    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-600;
   }
-  .h2 {
-    @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold;
-  }
-  .h3 {
-    @apply text-[20px] xl:text-[24px] leading-[1.1] font-semibold;
-  }
-  .text-outline {
-    -webkit-text-stroke: 1px #ffffff;
-  }
+}
 
-  .text-outline-hover {
-    -webkit-text-stroke: 1px #00ff99;
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
   }
+  .btn-dark {
+    @apply btn bg-gray-900 text-white hover:bg-gray-700;
+  }
+  .btn-light {
+    @apply btn border border-gray-300 bg-white text-gray-900 hover:bg-gray-50;
+  }
+  .tag {
+    @apply rounded-md bg-gray-100 px-2 py-0.5 text-xs text-gray-700;
+  }
+  .h-section {
+    @apply text-2xl font-semibold tracking-tight md:text-3xl;
+  }
+  .link {
+    @apply text-blue-700 underline-offset-4 hover:underline;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  @page { margin: 14mm; }
 }

@@ -1,33 +1,44 @@
-import React from "react";
-import Link from "next/link";
-import { Button } from "./ui/button";
-import Nav from "./Nav";
-import MobileNav from "./MobileNav";
+import Link from 'next/link'
+import { profile } from '@/lib/data'
 
-const Header = () => {
+const links = [
+  { label: 'Work', href: '/#work' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Resume', href: '/resume' },
+  { label: 'Contact', href: '/#contact' },
+]
+
+export default function Header() {
   return (
-    <header className="py-8 xl:py-12 text-white ">
-      <div className="container mx-auto flex justify-between items-center">
-        {/* Logo */}
-        <Link href="/">
-          <h1 className="text-4xl font-semibold">
-            Mide <span className="text-accent">.</span>
-          </h1>
+    <header className='no-print sticky top-0 z-40 border-b border-gray-200 bg-white/90 backdrop-blur'>
+      <div className='container flex h-14 items-center justify-between'>
+        <Link href='/' className='font-semibold'>
+          {profile.name}
         </Link>
-        {/* desktop Nav and Hire me Button*/}
-        <div className="hidden xl:flex items-center gap-8 text-xl">
-          <Nav />
-          <Link href="/contact">
-            <Button>Hire me</Button>
-          </Link>
-        </div>
-        {/* mobile Nav */}
-        <div className="xl:hidden">
-          <MobileNav />
-        </div>
+
+        <nav aria-label='Main' className='hidden gap-7 text-sm text-gray-600 md:flex'>
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className='hover:text-gray-900'>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Mobile menu works without JavaScript */}
+        <details className='group relative md:hidden'>
+          <summary className='cursor-pointer list-none rounded-lg border border-gray-300 px-3 py-1.5 text-sm [&::-webkit-details-marker]:hidden'>
+            <span className='group-open:hidden'>Menu</span>
+            <span className='hidden group-open:inline'>Close</span>
+          </summary>
+          <nav aria-label='Mobile' className='absolute right-0 mt-2 w-48 rounded-lg border border-gray-200 bg-white p-1 shadow-lg'>
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className='block rounded-md px-3 py-2 text-sm hover:bg-gray-100'>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
-  );
-};
-
-export default Header;
+  )
+}
