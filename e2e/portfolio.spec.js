@@ -15,7 +15,7 @@ test.describe('content is static, so it shows before any script runs', () => {
 
   test('home page HTML already contains hero, projects and experience', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Lead Engineer at Cloovapay')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Frontend & mobile engineer')
     for (const p of projects) {
       await expect(page.getByRole('heading', { level: 3, name: p.name, exact: true })).toBeVisible()
     }
@@ -99,6 +99,15 @@ test('all three CVs download as PDFs', async ({ page, request }) => {
     const res = await request.get(href)
     expect(res.status()).toBe(200)
     expect(res.headers()['content-type']).toContain('application/pdf')
+  }
+})
+
+test('Cloovapay is shown as a past role (2024 – 2026), matching the CV', async ({ page }) => {
+  for (const path of ['/', '/resume', '/work/cloovapay']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    const text = await page.locator('body').innerText()
+    expect(text, `on ${path}`).toContain('2024 – 2026')
+    expect(text, `on ${path}`).not.toMatch(/2024 – Present|lead engineering on Cloovapay|I lead development/i)
   }
 })
 
