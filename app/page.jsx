@@ -8,6 +8,7 @@ export default function Home() {
     <>
       <Intro />
       <Work />
+      <About />
       <Experience />
       <Skills />
       <Contact />
@@ -108,9 +109,33 @@ function Work() {
   )
 }
 
+function About() {
+  return (
+    <section id='about' className='container py-16 md:py-20'>
+      <h2 className='h-section'>About</h2>
+      <div className='mt-8 grid gap-10 md:grid-cols-[220px_1fr] md:gap-8'>
+        <dl className='space-y-4 text-sm'>
+          {profile.facts.map((f) => (
+            <div key={f.label}>
+              <dt className='text-gray-500'>{f.label}</dt>
+              <dd className='font-medium text-gray-900'>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className='max-w-3xl space-y-4 text-lg leading-relaxed text-gray-700'>
+          {profile.about.map((para) => (
+            <p key={para.slice(0, 24)}>{para}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Experience() {
   return (
-    <section id='experience' className='container py-16 md:py-20'>
+    <section id='experience' className='border-t border-gray-200'>
+      <div className='container py-16 md:py-20'>
       <h2 className='h-section'>Experience</h2>
       <ol className='mt-8 space-y-10'>
         {experience.map((job) => (
@@ -143,6 +168,7 @@ function Experience() {
           </li>
         ))}
       </ul>
+      </div>
     </section>
   )
 }
@@ -166,8 +192,6 @@ function Skills() {
             </div>
           ))}
         </dl>
-        <h2 className='h-section mt-16'>About</h2>
-        <p className='mt-4 max-w-3xl leading-relaxed text-gray-700'>{profile.about}</p>
       </div>
     </section>
   )

@@ -26,7 +26,7 @@ test.describe('content is static, so it shows before any script runs', () => {
   test('mobile menu opens without JavaScript', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only')
     await page.goto('/')
-    await page.getByText('Menu', { exact: true }).click()
+    await page.locator('summary[aria-label="Open menu"]').click()
     await expect(page.getByRole('navigation', { name: 'Mobile' }).getByRole('link', { name: 'Resume' })).toBeVisible()
   })
 })
@@ -62,7 +62,7 @@ test('every image on the home page loads', async ({ page }) => {
 test('nav links jump to sections', async ({ page, isMobile }) => {
   await page.goto('/')
   if (isMobile) {
-    await page.getByText('Menu', { exact: true }).click()
+    await page.locator('summary[aria-label="Open menu"]').click()
     await page.getByRole('navigation', { name: 'Mobile' }).getByRole('link', { name: 'Experience' }).click()
   } else {
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Experience' }).click()
@@ -118,6 +118,35 @@ test('skills include testing and CI/CD tools on home and resume', async ({ page 
       await expect(page.getByText(t, { exact: false }).first(), `${t} on ${path}`).toBeVisible()
     }
   }
+})
+
+test('about section tells the story and is linked from the nav', async ({ page, isMobile }) => {
+  await page.goto('/')
+  const about = page.locator('#about')
+  await expect(about.getByRole('heading', { name: 'About' })).toBeVisible()
+  for (const t of ['Geology', 'Orokolabs', 'Cloovapay', 'FastByte', 'Mealora']) await expect(about).toContainText(t)
+  if (!isMobile) {
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click()
+    await expect(page).toHaveURL(/#about$/)
+  }
+})
+
+test('nav scrolls smoothly, highlights the section and the mobile menu closes after a tap', async ({ page, isMobile }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  if (isMobile) await page.locator('summary[aria-label="Open menu"]').click()
+  const nav = page.getByRole('navigation', { name: isMobile ? 'Mobile' : 'Main' })
+  await nav.getByRole('link', { name: 'Experience' }).click()
+  // Smooth scroll: part-way there shortly after the click, not an instant jump.
+  const early = await page.evaluate(() => scrollY)
+  const target = await page.evaluate(() => document.getElementById('experience').getBoundingClientRect().top + scrollY - 64)
+  expect(early).toBeLessThan(target - 50)
+  await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById('experience').getBoundingClientRect().top - 64))).toBeLessThan(4)
+  await expect(page).toHaveURL(/#experience$/)
+  if (isMobile) {
+    await expect(page.locator('details')).not.toHaveAttribute('open', '')
+    await page.locator('summary[aria-label="Open menu"]').click()
+  }
+  await expect(nav.getByRole('link', { name: 'Experience' })).toHaveAttribute('aria-current', 'true')
 })
 
 test('resume page lists experience, projects and education', async ({ page }) => {
